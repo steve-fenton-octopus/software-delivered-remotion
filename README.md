@@ -36,7 +36,7 @@ Render the 1080×1080 looping corner badge (`SoftwareDeliveredBadge`, 300 frames
 pnpm build:badge
 ```
 
-The badge rests for most of the loop, then the chevron nudges up and the title hops once. It starts and ends in the same pose, so it loops seamlessly. The badge has rounded corners, so it renders as ProRes 4444 with an alpha channel to keep the corners transparent when you overlay it on other footage. Its animation lives in `src/SoftwareDeliveredBadge.tsx`.
+The badge rests for most of the loop, then the chevron nudges up and the title hops once. It starts and ends in the same pose, so it loops seamlessly. The badge has no background, just the chevron and title, so it renders as ProRes 4444 with an alpha channel to stay transparent when you overlay it on other footage. Its animation lives in `src/SoftwareDeliveredBadge.tsx`.
 
 Run the TypeScript check with:
 

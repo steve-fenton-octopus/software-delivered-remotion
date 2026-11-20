@@ -6,22 +6,18 @@ const {fontFamily} = loadFont('normal', {
   subsets: ['latin'],
 });
 
-const title = 'SOFTWARE DELIVERED';
+const title = 'SD';
 
 // Same slope as the portrait chevron (rise 748 over run 1140, about 33.3°).
 const slope = 748 / 1140;
 const angle = (Math.atan(slope) * 180) / Math.PI;
 
-// Zoomed in on the left slope: the title runs nearly corner to corner and the
-// tip sits just inside the right edge.
-const tipX = 1040;
-const tipY = 330;
-const textStartX = 95;
-const textStartY = tipY + (tipX - textStartX) * slope;
-
-// The corners outside this radius are transparent, so render with an alpha
-// channel (see the build:badge script).
-const cornerRadius = 120;
+// The tip sits near the right edge and the oversized "SD" is centred on the
+// left slope, filling as much of the square as it can.
+const tipX = 1010;
+const tipY = 548;
+const textCenterX = 630;
+const textCenterY = tipY + (tipX - textCenterX) * slope;
 
 const clamp = {
   extrapolateLeft: 'clamp',
@@ -55,20 +51,9 @@ export const SoftwareDeliveredBadge: React.FC = () => {
   const titleTilt = interpolate(frame, [214, 226, 238], [0, -3, 0], clamp);
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: '#48d9f1',
-        overflow: 'hidden',
-        borderRadius: cornerRadius,
-      }}
-    >
-      <AbsoluteFill
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 10px 10px, rgba(0, 133, 205, 0.16) 10px, transparent 10.5px), radial-gradient(circle at 30px 30px, rgba(0, 133, 205, 0.16) 10px, transparent 10.5px)',
-          backgroundSize: '40px 40px',
-        }}
-      />
+    // No background: only the chevron and title are drawn, so render with an
+    // alpha channel (see the build:badge script) to overlay it on footage.
+    <AbsoluteFill style={{overflow: 'hidden'}}>
 
       <svg
         aria-hidden
@@ -106,10 +91,10 @@ export const SoftwareDeliveredBadge: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          left: textStartX,
-          top: textStartY,
+          left: textCenterX,
+          top: textCenterY,
           transformOrigin: 'left top',
-          transform: `translateY(${chevronPush}px) rotate(${-angle}deg) translateY(calc(-100% - 8px))`,
+          transform: `translateY(${chevronPush}px) rotate(${-angle}deg) translate(-50%, calc(-100% + 80px))`,
         }}
       >
         <div
@@ -118,14 +103,14 @@ export const SoftwareDeliveredBadge: React.FC = () => {
             transform: `translateY(${titleHop}px) rotate(${titleTilt}deg) scale(${1 / titleSquash}, ${titleSquash})`,
             color: '#fff',
             fontFamily,
-            fontSize: 150,
+            fontSize: 720,
             lineHeight: 1,
-            letterSpacing: 1,
+            letterSpacing: 10,
             whiteSpace: 'nowrap',
-            WebkitTextStroke: '14px #05070a',
+            WebkitTextStroke: '34px #05070a',
             paintOrder: 'stroke fill',
             textShadow:
-              '5px 5px 0 #05070a, 10px 10px 0 #05070a, 15px 15px 0 #05070a',
+              '8px 8px 0 #05070a, 16px 16px 0 #05070a, 24px 24px 0 #05070a',
           }}
         >
           {title}
