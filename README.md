@@ -30,13 +30,13 @@ Render the 1080×1920 portrait version to `out/intro-portrait.mp4` with:
 pnpm build:portrait
 ```
 
-Render the 1080×1080 looping corner badge (`SoftwareDeliveredBadge`, 300 frames / 10 seconds) to `out/badge.mp4` with:
+Render the 1080×1080 looping corner badge (`SoftwareDeliveredBadge`, 300 frames / 10 seconds) to `out/badge.mov` with:
 
 ```bash
 pnpm build:badge
 ```
 
-The badge rests for most of the loop, then the chevron nudges up and the title hops once. It starts and ends in the same pose, so it loops seamlessly. Its animation lives in `src/SoftwareDeliveredBadge.tsx`.
+The badge rests for most of the loop, then the chevron nudges up and the title hops once. It starts and ends in the same pose, so it loops seamlessly. The badge has rounded corners, so it renders as ProRes 4444 with an alpha channel to keep the corners transparent when you overlay it on other footage. Its animation lives in `src/SoftwareDeliveredBadge.tsx`.
 
 Run the TypeScript check with:
 

@@ -19,6 +19,10 @@ const tipY = 330;
 const textStartX = 95;
 const textStartY = tipY + (tipX - textStartX) * slope;
 
+// The corners outside this radius are transparent, so render with an alpha
+// channel (see the build:badge script).
+const cornerRadius = 120;
+
 const clamp = {
   extrapolateLeft: 'clamp',
   extrapolateRight: 'clamp',
@@ -51,7 +55,13 @@ export const SoftwareDeliveredBadge: React.FC = () => {
   const titleTilt = interpolate(frame, [214, 226, 238], [0, -3, 0], clamp);
 
   return (
-    <AbsoluteFill style={{backgroundColor: '#48d9f1', overflow: 'hidden'}}>
+    <AbsoluteFill
+      style={{
+        backgroundColor: '#48d9f1',
+        overflow: 'hidden',
+        borderRadius: cornerRadius,
+      }}
+    >
       <AbsoluteFill
         style={{
           backgroundImage:

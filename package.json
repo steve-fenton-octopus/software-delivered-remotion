@@ -7,7 +7,7 @@
     "dev": "remotion studio src/index.ts",
     "build": "remotion render src/index.ts YouTubeIntro out/intro.mp4",
     "build:portrait": "remotion render src/index.ts YouTubeIntroPortrait out/intro-portrait.mp4",
-    "build:badge": "remotion render src/index.ts SoftwareDeliveredBadge out/badge.mp4",
+    "build:badge": "remotion render src/index.ts SoftwareDeliveredBadge out/badge.mov --codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
