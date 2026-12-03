@@ -4,9 +4,12 @@
   "private": true,
   "packageManager": "pnpm@10.15.1",
   "scripts": {
+    "start": "remotion studio src/index.ts",
     "dev": "remotion studio src/index.ts",
     "build": "remotion render src/index.ts YouTubeIntro out/intro.mp4",
     "build:portrait": "remotion render src/index.ts YouTubeIntroPortrait out/intro-portrait.mp4",
+    "build:octopus": "remotion render src/index.ts YouTubeIntroOctopus out/intro-octopus.mp4",
+    "build:portrait:octopus": "remotion render src/index.ts YouTubeIntroPortraitOctopus out/intro-portrait-octopus.mp4",
     "build:badge": "remotion render src/index.ts SoftwareDeliveredBadge out/badge.mov --codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le",
     "typecheck": "tsc --noEmit"
   },
