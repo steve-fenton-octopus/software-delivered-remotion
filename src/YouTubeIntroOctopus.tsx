@@ -31,6 +31,11 @@ const overreach = 200;
 // the title at frame 70, which is what sets the title moving. The title's
 // centre starts just above the middle of the frame.
 const drop = 350;
+// The whole chevron animation sits this much higher than the title's box, so
+// its tip reaches into the bottom of the letters at the hit. After the slide,
+// the title rests on the slope's line rather than just above it, so it looks
+// like the title lands on the slope and then slides down it.
+const chevronRaise = 60;
 
 // Same motion as YouTubeIntro, drawn in the Octopus podcast thumbnail style.
 export const YouTubeIntroOctopus: React.FC = () => {
@@ -102,7 +107,7 @@ export const YouTubeIntroOctopus: React.FC = () => {
           width="100%"
           preserveAspectRatio="xMidYMid meet"
           style={{
-            transform: `translateY(${interpolate(arrowProgress, [0, 1], [1100, 0]) + drop}px) scale(1.1)`,
+            transform: `translateY(${interpolate(arrowProgress, [0, 1], [1100, 0]) + drop - chevronRaise}px) scale(1.1)`,
             transformOrigin: 'center center',
             overflow: 'visible',
           }}
