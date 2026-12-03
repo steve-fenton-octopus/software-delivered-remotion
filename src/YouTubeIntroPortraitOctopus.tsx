@@ -25,6 +25,12 @@ const tipY = 960;
 const edgeX = 1140; // run from the tip to where the path turns down
 const slope = 748 / edgeX;
 
+// The whole chevron animation sits this much higher, so its tip reaches into
+// the bottom of the letters at the hit. After the slide, the title rests on the
+// slope's line, so it looks like it lands on the slope and then slides down it.
+// This is the landscape intro's 60px, scaled to the smaller title (84px / 136px).
+const chevronRaise = 37;
+
 // Same motion as YouTubeIntroPortrait, drawn in the Octopus podcast thumbnail style.
 export const YouTubeIntroPortraitOctopus: React.FC = () => {
   const frame = useCurrentFrame();
@@ -99,7 +105,7 @@ export const YouTubeIntroPortraitOctopus: React.FC = () => {
           width="100%"
           preserveAspectRatio="xMidYMid meet"
           style={{
-            transform: `translateY(${interpolate(arrowProgress, [0, 1], [1900, 0])}px) scale(1.1)`,
+            transform: `translateY(${interpolate(arrowProgress, [0, 1], [1900, 0]) - chevronRaise}px) scale(1.1)`,
             transformOrigin: 'center center',
             overflow: 'visible',
           }}

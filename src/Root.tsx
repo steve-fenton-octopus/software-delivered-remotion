@@ -40,14 +40,6 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
-      <Composition
-        id="SoftwareDeliveredBadge"
-        component={SoftwareDeliveredBadge}
-        durationInFrames={300}
-        fps={30}
-        width={1080}
-        height={1080}
-      />
     </>
   );
 };

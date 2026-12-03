@@ -18,6 +18,8 @@ The Remotion Studio includes the `YouTubeIntro` composition and a separate `YouT
 
 ## Render
 
+Render settings shared by every render live in `remotion.config.ts`: renders overwrite an existing file in `out/`, and frames are captured as PNG so transparency is kept. These match the `video-animations` project.
+
 ```bash
 pnpm build
 ```
